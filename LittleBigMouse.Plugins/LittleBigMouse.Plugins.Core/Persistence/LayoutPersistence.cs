@@ -47,6 +47,10 @@ public abstract class LayoutPersistence : ILayoutPersistence
     /// <summary>Align the session autostart with the options. No-op where not implemented (Linux).</summary>
     protected virtual void SetAutostart(IMonitorsLayout layout, bool enabled, bool elevated) { }
 
+    /// <inheritdoc />
+    public void ApplyAutostart(IMonitorsLayout layout)
+        => SetAutostart(layout, layout.Options.LoadAtStartup, layout.Options.StartElevated);
+
     /// <summary>
     /// Full path of the excluded-processes list. It is a plain-text FILE in the app data
     /// folder — the daemon reads it, so it stays out of <see cref="ILayoutStore"/>.

@@ -136,6 +136,7 @@ with the real mouse as you make it, without being saved.
 | Monitor sizes, bezels, distance compensation | ✅ |
 | Rotated (portrait) monitors | ✅ (check the size it reports) |
 | Menu-bar icon that follows the light/dark menu bar | ✅ |
+| Load at startup (login agent), Hide from Dock | ✅ |
 | Rearranging displays and choosing the main display from the app | ✅ |
 | Re-detecting when a display is plugged, unplugged or moved | ✅ |
 | Pausing while a chosen app (a game) is in front | ❌ not yet |

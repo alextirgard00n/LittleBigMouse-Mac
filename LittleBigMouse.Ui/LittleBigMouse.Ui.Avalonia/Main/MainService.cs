@@ -150,7 +150,13 @@ public class MainService : ReactiveModel, IMainService
                 o => o.StartElevated)
             .Skip(1)
             .Where(_ => !layoutPersistence.IsLoading)
-            .Subscribe(_ => (MonitorsLayout as MonitorsLayout)?.UpdateSchedule())
+            .Subscribe(_ =>
+            {
+                // Windows: the scheduled task. Elsewhere the platform persistence owns the
+                // entry (macOS: a launch agent).
+                if (OperatingSystem.IsWindows()) (MonitorsLayout as MonitorsLayout)?.UpdateSchedule();
+                else if (MonitorsLayout is { } layout) layoutPersistence.ApplyAutostart(layout);
+            })
             .DisposeWith(this);
 
         // Relate service state with the notify icon. Post to the UI thread so events arrive in

@@ -222,7 +222,7 @@ internal class Program
                 services.AddSingleton<LittleBigMouse.Plugins.ILayoutFactory>(sp =>
                     sp.GetRequiredService<LittleBigMouse.Platform.MacOS.MacLayoutFactory>());
                 services.AddSingleton<LittleBigMouse.Plugins.IDisplayController, LittleBigMouse.Platform.MacOS.MacDisplayController>();
-                services.AddSingleton<LittleBigMouse.Plugins.ILayoutPersistence, LittleBigMouse.Platform.Linux.LinuxLayoutPersistence>();
+                services.AddSingleton<LittleBigMouse.Plugins.ILayoutPersistence, LittleBigMouse.Platform.MacOS.MacLayoutPersistence>();
                 services.AddSingleton<LittleBigMouse.Plugins.IMonitorInfoService, LittleBigMouse.Platform.MacOS.MacMonitorInfoService>();
                 services.AddSingleton<LittleBigMouse.Plugins.IWallpaperService, LittleBigMouse.Platform.MacOS.MacWallpaperService>();
                 // No DDC/CI path on macOS yet: ddcutil's sysfs probe finds nothing and

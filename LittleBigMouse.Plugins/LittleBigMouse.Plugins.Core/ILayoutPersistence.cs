@@ -34,4 +34,10 @@ public interface ILayoutPersistence
     /// save button would just lose them.
     /// </summary>
     void SaveLive(ILayoutOptions options);
+
+    /// <summary>
+    /// Align the "load at startup" entry with the options right away, when the switch is
+    /// flipped. Platforms without one of their own keep this no-op.
+    /// </summary>
+    void ApplyAutostart(IMonitorsLayout layout) { }
 }
